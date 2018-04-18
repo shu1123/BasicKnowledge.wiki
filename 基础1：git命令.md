@@ -98,6 +98,7 @@ git diff顾名思义就是查看difference，显示的格式正是Unix通用的d
 ### 4.1 用git log命令查看：
 
 $ git log
+
 commit 3628164fb26d48395383f8f31179f24e0882e1e0
 Author: Michael Liao <askxuefeng@gmail.com>
 Date:   Tue Aug 20 15:11:49 2013 +0800
@@ -130,6 +131,7 @@ cb926e7ea50ad11b8f9e909c05226233bf755030 wrote a readme file
 现在，我们要把当前版本“append GPL”回退到上一个版本“add distributed”，就可以使用git reset命令：
 
 $ git reset --hard HEAD^
+
 HEAD is now at ea34578 add distributed
 
 ### 4.3如何在回退到“append GPL”版本？
@@ -137,6 +139,7 @@ HEAD is now at ea34578 add distributed
 办法其实还是有的，只要上面的命令行窗口还没有被关掉，你就可以顺着往上找啊找啊，找到那个append GPL的commit id是3628164...，于是就可以指定回到未来的某个版本：
 
 $ git reset --hard 3628164
+
 HEAD is now at 3628164 append GPL
 版本号没必要写全，前几位就可以了，Git会自动去找。当然也不能只写前一两位，因为Git可能会找到多个版本号，就无法确定是哪一个了。
 
@@ -145,6 +148,7 @@ HEAD is now at 3628164 append GPL
 在Git中，总是有后悔药可以吃的。当你用$ git reset --hard HEAD^回退到add distributed版本时，再想恢复到append GPL，就必须找到append GPL的commit id。Git提供了一个命令git reflog用来记录你的每一次命令：
 
 $ git reflog
+
 ea34578 HEAD@{0}: reset: moving to HEAD^
 3628164 HEAD@{1}: commit: append GPL
 ea34578 HEAD@{2}: commit: add distributed
@@ -172,6 +176,7 @@ Git的版本库里存了很多东西，其中最重要的就是称为stage（或
 如果我们在工作区新建一个LICENSE文件,然后执行git status查看一下状态：
 
 $ git status
+
 # On branch master
 # Changes not staged for commit:
 #   (use "git add <file>..." to update what will be committed)
@@ -203,6 +208,7 @@ new file:   LICENSE
 ### 用git diff HEAD -- readme.txt命令可以查看工作区和版本库里面最新版本的区别：
 
 $ git diff HEAD -- readme.txt 
+
 diff --git a/readme.txt b/readme.txt
 index 76d770f..a9c5755 100644
 --- a/readme.txt
@@ -237,5 +243,6 @@ $ git commit -m "remove test.txt"
 如果删除错误，因为版本库里还有呢，所以可以很轻松地把误删的文件恢复到最新版本：
 
 $ git checkout -- test.txt
+
 git checkout其实是用版本库里的版本替换工作区的版本，无论工作区是修改还是删除，都可以“一键还原”。
 
